@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pantry Cupboard Cost Calculator (LKR)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        
+        <header>
+            <h1>Pantry Cupboard Cost Calculator 🇱🇰</h1>
+            <div class="project-info">
+                <input type="text" id="projectName" placeholder="Project Name/Client (e.g., Mr. Silva Pantry)">
+                <input type="date" id="projectDate">
+            </div>
+        </header>
+
+        <section class="add-item-form">
+            <h2>Add New Item</h2>
+            <input type="text" id="itemDescription" placeholder="Description (e.g., Side Panel, Hinges)">
+            
+            <select id="itemCategory">
+                <option value="Material">Material</option>
+                <option value="Hardware">Hardware</option>
+                <option value="Labour">Labour</option>
+                <option value="Other">Other</option>
+            </select>
+            
+            <select id="itemThickness">
+                <option value="N/A">N/A (Non-Material)</option>
+                <option value="5mm">5mm Eco Board</option>
+                <option value="6mm">6mm Eco Board</option>
+                <option value="8mm">8mm Eco Board</option>
+                <option value="10mm">10mm Eco Board</option>
+                <option value="18mm">18mm Board</option>
+                <option value="25mm">25mm Board</option>
+            </select>
+            
+            <input type="text" id="itemUnit" placeholder="Unit (sq.ft, pcs, job)">
+            <input type="number" id="itemQuantity" min="0.01" step="0.01" placeholder="Qty">
+            <input type="number" id="itemUnitCost" min="0.01" step="0.01" placeholder="Unit Cost (LKR)">
+            <input type="text" id="itemNotes" placeholder="Notes">
+            
+            <button onclick="addItemRow()">Add Item</button>
+            <button onclick="resetCalculator()" class="reset-btn">Reset</button>
+        </section>
+
+        <section class="main-content">
+            <div class="table-container">
+                <h2>Project Components</h2>
+                <table id="costingTable">
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Category</th>
+                            <th>Thickness</th>
+                            <th>Unit</th>
+                            <th>Qty</th>
+                            <th>Unit Cost (LKR)</th>
+                            <th>Total Cost (LKR)</th>
+                            <th>Notes</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="materialTableBody">
+                        </tbody>
+                </table>
+            </div>
+            
+            <div class="summary-panel">
+                <h2>Cost Summary</h2>
+                <div class="summary-line"><span>Subtotal (Cost of Goods):</span> <span id="subtotalDisplay" class="lkr-amount">LKR 0.00</span></div>
+                <div class="summary-line"><span>Overhead (10%):</span> <span id="overheadDisplay" class="lkr-amount">LKR 0.00</span></div>
+                <div class="summary-line"><span>Profit (20%):</span> <span id="profitDisplay" class="lkr-amount">LKR 0.00</span></div>
+                <hr>
+                <div class="summary-line total-before-vat"><span>Total Before VAT:</span> <span id="totalBeforeVatDisplay" class="lkr-amount">LKR 0.00</span></div>
+                <div class="summary-line vat-line"><span>VAT (15%):</span> <span id="vatDisplay" class="lkr-amount">LKR 0.00</span></div>
+                <hr>
+                <div class="summary-line grand-total"><span>Final Price:</span> <span id="finalPriceDisplay" class="lkr-amount">LKR 0.00</span></div>
+                
+                <button onclick="exportToPDF()" class="export-btn">Export to PDF</button>
+            </div>
+        </section>
+
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
